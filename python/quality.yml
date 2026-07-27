@@ -1,0 +1,39 @@
+.python_quality_base:
+  image: registry.gitlab.com/88hours/ci-templates/python-quality:latest
+
+ruff-lint:
+  extends: .python_quality_base
+  stage: quality
+  script:
+    - ruff check ${RUFF_TARGET:-.}
+
+ruff-format:
+  extends: .python_quality_base
+  stage: quality
+  script:
+    - ruff format --check ${RUFF_TARGET:-.}
+
+mypy-check:
+  extends: .python_quality_base
+  stage: quality
+  script:
+    - mypy ${MYPY_TARGET:-.}
+  allow_failure: true
+
+bandit-scan:
+  extends: .python_quality_base
+  stage: quality
+  script:
+    - bandit -r ${BANDIT_TARGET:-.} -ll
+
+pylint-check:
+  extends: .python_quality_base
+  stage: quality
+  script:
+    - pylint ${PYLINT_TARGET:-.} --fail-under=8.0 --enable=duplicate-code
+
+pytest-coverage:
+  extends: .python_quality_base
+  stage: quality
+  script:
+    - pytest ${PYTEST_TARGET:-.} --cov=${PYTEST_TARGET:-.} --cov-fail-under=80

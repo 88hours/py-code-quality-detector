@@ -1,0 +1,17 @@
+stages:
+  - build
+
+build-python-quality-image:
+  stage: build
+  image:
+    name: gcr.io/kaniko-project/executor:debug
+    entrypoint: [""]
+  script:
+    - /kaniko/executor
+      --context "${CI_PROJECT_DIR}/python"
+      --dockerfile "${CI_PROJECT_DIR}/python/Dockerfile"
+      --destination "${CI_REGISTRY_IMAGE}/python-quality:latest"
+      --destination "${CI_REGISTRY_IMAGE}/python-quality:${CI_COMMIT_SHORT_SHA}"
+  rules:
+    - changes:
+        - python/Dockerfile
